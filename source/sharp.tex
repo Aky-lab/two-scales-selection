@@ -1,0 +1,84 @@
+\section{Sharp regularity and prescribed oscillations}\label{sec:sharp}
+
+We show that the thresholds are sharp even on a circle. More generally one
+can prescribe the full cluster set of the well offsets within a small cube.
+Use $m\ge2$ distinct points on the circle, choose a smooth base potential
+equal to $s^2$ in disjoint well coordinates $s=x-x_i$, and keep it positive
+elsewhere. Fix a smooth cutoff $\chi$ equal to one near zero with support
+inside the common quadratic region and inside $|s|<1/2$.
+
+\begin{thm}\label{thm:sharp}
+For $\gamma>1$ and any nonempty compact connected
+$K\subset[0,L]^m$ with $L>0$ sufficiently small, there is a potential
+$V$ with the above well locations and Hessians for which
+\begin{equation}\label{eq:offsetcluster}
+ \Cl_{h\downarrow0}\big((E_i(h)-h)/h^\gamma\big)_{i=1}^m=K .
+\end{equation}
+It belongs to every integer class $C^r$ with $r<2\gamma$.
+If $2\gamma$ is not an integer it is also $C^{k,2\gamma-k}$ for
+$k=\lfloor2\gamma\rfloor$. For $2\gamma=k$ integral it is $C^{k-1,1}$.
+\end{thm}
+\begin{proof}
+Choose a smooth bounded curve $b:[0,\infty)\to[0,L]^m$ with bounded
+derivatives of all orders, $b'(t)\to0$ and cluster set $K$.
+For this take successive finite $1/j$-nets joined within $K$ by finite
+$1/j$-chains (chain components are both relatively open and closed).
+Visit the successive points using fixed smooth interpolation on unit
+intervals with all positive-order endpoint derivatives zero. Step lengths
+tend to zero, proving the assertions. Let
+$M_\gamma=\int_{\R}|y|^{2\gamma}\pi^{-1/2}\ee^{-y^2}\dd y$.
+Add to the potential near $x_i$ the term
+\begin{equation}\label{eq:osc}
+ \frac{\chi(s)}{M_\gamma}|s|^{2\gamma}
+    b_i\big(\log(1/|s|)\big),
+\end{equation}
+set to zero at $s=0$. Derivatives of order $j$ away from zero are
+$O(|s|^{2\gamma-j})$ near zero. This proves the claimed integer regularity.
+For a fractional remainder $\theta\in(0,1)$ the next derivative is
+$O(|s|^{\theta-1})$, giving $\theta$-Hölder continuity by integration.
+The integer endpoint with one fewer derivative follows likewise.
+
+Use the same small Dirichlet balls for the original and modified local
+operators. Their unperturbed energies equal $h+O(\ee^{-c/h})$ by cutting
+off the full-line Gaussian and using the full-line lower bound. Testing
+each operator with the other's ground state bounds the energy shift between
+the two expectations of \eqref{eq:osc}. In both, rescaling $s=\sqrt h\,y$,
+dividing by $h^\gamma$ and using Lemma~\ref{lem:local} gives
+\[
+ b_i\big(\tfrac12\log(1/h)\big)+o(1).
+\]
+Indeed $b_i(t-\log |y|)-b_i(t)\to0$ for fixed nonzero $y$, and the Gaussian
+bounds dominate the polynomial factor. This proves \eqref{eq:offsetcluster}.
+\end{proof}
+
+\begin{cor}[Integer differentiability thresholds]\label{cor:threshold}
+Fix $\lambda=h^\alpha$, $\alpha>0$, and an integer $r\ge2$. Among
+all $C^r$ potentials with a finite nonempty set of nondegenerate zero
+minima on a torus, the following universal statements hold.
+\begin{enumerate}
+\item The normalized profile always converges if and only if $r\ge2\alpha$.
+\item For every fixed $q>0$ the measure $\rho_q$ always converges if and
+only if $r\ge2(\alpha+1)$.
+\end{enumerate}
+In the second failure regime the profile can still converge.
+\end{cor}
+\begin{proof}
+The positive sides follow from Sections~\ref{sec:height} and \ref{sec:mass}.
+For failure of profile convergence take $\gamma=\alpha>1$ in
+Theorem~\ref{thm:sharp}, with $m=2$ and $K=\{(0,t):0\le t\le L\}$.
+Choose $L$ smaller than the original distance between wells, a lower bound
+for their distance after the nonnegative additions. The limiting height
+at the second well then ranges over $[0,L]$. For failure of mass convergence
+use $\gamma=\alpha+1$ and the same segment. Now both heights converge to
+zero while the limiting second mass ranges over
+$[1/(1+\ee^{qL}),1/2]$. In higher dimension add an independent smooth
+one-well potential in the remaining coordinates. The discounted equation
+separates additively, the linear ground energy adds, and the normalized
+densities are products.
+\end{proof}
+
+For general $K$ in \eqref{eq:offsetcluster}, the profile limits at
+$\alpha=\gamma$ are precisely the envelopes with offsets
+$b_i-\min_j b_j$ for $b\in K$. At $\alpha=\gamma-1$ the mass limits are the
+normalized exponentials of $-qb_i$. There is no assertion that these two
+images are parametrized independently for a single discount.

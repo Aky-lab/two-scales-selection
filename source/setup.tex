@@ -1,0 +1,108 @@
+\section{Normalization and possible limits}\label{sec:setup}
+
+Use the flat torus $\T^d=\R^d/\mathbb Z^d$ with its probability volume.
+Assume $V\in C^2$, $V\ge0$, with nonempty finite zero set
+$Z=\{x_1,\ldots,x_m\}$ and all these minima nondegenerate. Write
+\[
+  A_i=(D^2V(x_i)/2)^{1/2},\qquad \kappa_i=\operatorname{tr} A_i,\qquad
+  D_i=(\det A_i)^{-1/2}.
+\]
+Put $H_h=-h^2\Delta+V$ and let $E_0(h)$ be its lowest periodic eigenvalue.
+For a positive discount $\lambda=\lambda(h)\to0$ let $w$ be the periodic solution of
+\begin{equation}\label{eq:discount}
+  \lambda w-h\Delta w+|\nabla w|^2=V .
+\end{equation}
+We use $z=w-E_0(h)/\lambda$, so
+\begin{equation}\label{eq:normalized}
+ \lambda z-h\Delta z+|\nabla z|^2=V-E_0(h).
+\end{equation}
+For $\lambda=0$ take $z=-h\log\psi$ up to a constant chosen so $\min z=0$,
+where $\psi>0$ is the ground state of $H_h$. In either case define
+\[
+ \psi=\frac{\ee^{-z/h}}{\|\ee^{-z/h}\|_2},\qquad
+ \rho_q=\frac{\psi^q\dd x}{\int\psi^q\dd x}\quad(q>0),\qquad
+ (H_h-\lambda z)\psi=E_0(h)\psi .
+\]
+Thus $\rho_2$ is the ground-state law of the tilted operator and $\rho_1$
+uses the convention in \cite{MNT}. The sign in the normalization follows
+from the positive eigenvalue of $-h^2\Delta+V$.
+
+For fixed $h,\lambda>0$, existence and uniqueness in \eqref{eq:discount}
+also follow by setting $v=\ee^{-w/h}$. The equation
+$H_hv+\lambda h v\log v=0$ has ordered positive constant barriers
+$\ee^{-\max V/(\lambda h)}$ and $1$. On this order interval adding a large
+constant times $v$ on both sides of $(-h^2\Delta+C)v=
+(C-V)v-\lambda h v\log v$ makes the right side increasing. Iteration and
+elliptic compactness yield a solution. The maximum principle applied to
+differences of $w$ gives uniqueness and continuity in $V$ in the uniform
+norm for fixed parameters. At zero discount the same continuity after
+normalization follows by compactness, simplicity and positivity of the
+principal eigenfunction. We use standard elliptic regularity for these
+strictly positive functions at fixed $h$.
+
+For the length density $\sqrt V$ write
+\[
+ d_V(x,y)=\inf_\gamma\int_0^1\sqrt{V(\gamma(t))}\,|\dot\gamma(t)|\dd t ,
+ \qquad d_i(x)=d_V(x_i,x),
+\]
+where the infimum is over absolutely continuous paths from $x$ to $y$.
+This is a metric since the zeros are isolated. It is the free-time action
+distance for Lagrangian $|\dot\gamma|^2/4+V$ by the arithmetic-geometric
+mean inequality and parametrization with speed $2\sqrt{V+\eta}$ followed by
+$\eta\downarrow0$.
+
+\begin{lem}[Compactness]\label{lem:limit}
+Along any sequence $h\downarrow0$, with $\lambda\ge0$ tending to zero, the
+normalized solutions are uniformly bounded and equi-Lipschitz. Every uniform
+limit has the form
+\begin{equation}\label{eq:envelope}
+ u(x)=\min_i\{a_i+d_i(x)\},\qquad
+ a_i=u(x_i),\quad \min_i a_i=0,\quad |a_i-a_j|\le d_i(x_j).
+\end{equation}
+Every limit of $\rho_q$ is supported on wells of zero height. These assertions
+also hold if the potentials vary with $h$, tend to $V$ in $C^2$ and have the
+same zero set.
+\end{lem}
+\begin{proof}
+A localized test at radius $\sqrt h$ shows $0\le E_0(h)\le C h$.
+For positive discount, the ground energy of $H_h-\lambda z$ equals that of
+$H_h$ by positivity. Thus $\min z\le0\le\max z$. Also the equation at
+extrema gives $-E_0\le\lambda z\le\max V-E_0$.
+At a maximum of $P=|\nabla z|^2$,
+\[
+ 0\ge \tfrac h2\Delta P
+   =h|D^2z|^2+\nabla z\cdot(\lambda\nabla z+\nabla P-\nabla V),
+ \qquad
+ (P+\lambda z-V+E_0)^2\le d h\sqrt P\,\|\nabla V\|_\infty.
+\]
+This gives a uniform Lipschitz bound, and then a uniform bound after
+normalization. In the undiscounted case the same estimates use $\min z=0$.
+Moreover for $\lambda>0$ the Rayleigh inequality
+$\langle H_h\psi,\psi\rangle\ge E_0$ gives $\int z\dd\rho_2\ge0$.
+Along a uniformly convergent subsequence the exponential densities $\rho_q$
+concentrate on the minimum set of the limit, by comparison with any fixed
+open sublevel neighborhood. It follows that the limiting minimum is zero.
+
+By viscosity stability the limit solves $|\nabla u|^2=V$. This also follows
+by using smooth functions touching from above or below and passing to the
+limit in \eqref{eq:normalized}. The subsolution bound gives
+$u(x)-u(y)\le d_V(y,x)$, by mollifying the almost everywhere gradient
+bound $|\nabla u|\le\sqrt V$ and integrating along paths. Here a Lipschitz
+viscosity subsolution satisfies the gradient inequality at differentiability
+points, by the usual first-order test argument. For the reverse inequality
+let $v$ be the right side of \eqref{eq:envelope}. It is Lipschitz for
+$d_V$ and agrees with $u$ on $Z$. On the complement of small open balls
+about the wells, a smooth mollification of $(1-\theta)v$ for $0<\theta<1$
+has squared gradient strictly less than $V$ for sufficiently small mollifier
+radius. Subtract the positive part of its largest excess over $u$ on the
+boundary. There is no positive interior maximum of the resulting function
+minus $u$, by the supersolution test. Remove the mollification, shrink the
+balls, then let $\theta\downarrow0$. This gives $v\le u$, proving the lemma.
+\end{proof}
+
+We will also use the following elementary facts. Distances $d_{V'}$ converge
+uniformly to $d_V$ under the above $C^2$ perturbations. Indeed the common
+zero set and vanishing gradients imply $|V'-V|\le o(1)V$ by Taylor's theorem
+near the nondegenerate zeros and positivity elsewhere. Also, for normalized
+$\psi$ one has $-h\log\psi=z-\min z+O(h|\log h|)$ uniformly, by integrating
+on a ball of radius $h$ around a minimum and using the Lipschitz estimate.

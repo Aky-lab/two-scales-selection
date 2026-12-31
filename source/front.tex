@@ -1,0 +1,98 @@
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries PDE AND SPECTRAL THEORY}
+\par\vspace{11pt}
+{\raggedright\noindent\color{ink}\fontsize{24}{28}\selectfont\bfseries
+Two scales of selection in mechanical\\
+Hamilton--Jacobi equations\par}
+\vspace{9pt}
+\noindent{\large\textbf{Akram Younso}}\quad{\small Project director and contact person}\\[2pt]
+{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\par\medskip
+\noindent{\color{accent}\rule{\linewidth}{0.7pt}}
+\par\medskip
+\noindent\textbf{Abstract.}
+Consider a periodic potential with finitely many nondegenerate zero wells.
+A vanishing viscosity $h$ and a vanishing discount $\lambda$ select a
+spatial profile and a probability law. For subexponential discounts we
+derive two formulas from the local linear Dirichlet ground energies.
+The profile resolves differences of order $\lambda$. The masses resolve
+differences of order $h\lambda$, with a determinant factor independent of
+the positive power used to define the law. This yields sharp integer
+differentiability thresholds for power discounts, including arbitrary ties.
+For zero discount and discounts below every power, prescribing all Taylor
+coefficients at the wells can leave the entire admissible family of joint
+limits available to a single smooth potential. A relative Baire theorem
+makes this precise. We also obtain all low-gap exponents from the limiting
+profile and two crossover formulas for a double well at arbitrary discount.
+
+\bigskip
+\noindent{\bfseries\color{ink}A test case with equal harmonic energies}\par\smallskip
+\noindent Suppose the first energy difference is $E_2-E_1\sim b h^2$,
+$b>0$, and $\lambda=h^\alpha$. Write $D$ for the action distance between
+the two centers and assume $D_1=D_2$ in the notation below. The profile is
+normalized to have limiting minimum zero. The table gives the limiting
+height at the second center and its mass for density proportional to
+$\exp(-qz/h)$, $q>0$.
+\par\medskip
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\hline
+\rule{0pt}{15pt}Discount exponent & Height at well 2 & Mass at well 2\\[3pt]
+\hline
+\rule{0pt}{15pt}$0<\alpha<1$ & $0$ & $1/2$\\
+$\alpha=1$ & $0$ & $1/(1+\ee^{qb})$\\
+$1<\alpha<2$ & $0$ & $0$\\
+$\alpha=2$ & $\min(b,D)$ & $0$\\
+$\alpha>2$ & $D$ & $0$\\[3pt]
+\hline
+\end{tabular*}
+\par\medskip
+\noindent In the middle row the profile still vanishes at both wells
+although only one carries limiting mass.
+\newpage
+
+\section{Main statements and context}\label{sec:intro}
+
+On the flat torus consider the mechanical equation
+\[
+  \lambda w-h\Delta w+|\nabla w|^2=V .
+\]
+When $\lambda>0$, subtract from $w$ the lowest eigenvalue of $-h^2\Delta+V$
+divided by $\lambda$. This gives the profile $z$ below. At zero discount
+use the negative $h$-scaled logarithm of the positive ground state and
+subtract its minimum. We ask which solutions of $|\nabla u|^2=V$ can arise
+and which wells carry the probability densities proportional to
+$\ee^{-qz/h}$.
+
+\smallhead{Power discounts}
+For $\lambda=h^\alpha$, all smooth potentials in this finite-well setting
+have a uniform profile limit and weak mass limits. More precisely, for
+integer $r\ge2$ the thresholds for convergence for every $C^r$ potential
+are $r\ge2\alpha$ for profiles and $r\ge2(\alpha+1)$ for masses
+(Corollary~\ref{cor:threshold}). Sections~\ref{sec:height} and
+\ref{sec:mass} give formulas even for oscillating local energy differences.
+Section~\ref{sec:sharp} tests the thresholds by prescribing a continuum of
+oscillations.
+
+\smallhead{Smaller discounts and the ground state}
+For any fixed discount schedule smaller than all powers, including zero,
+Theorem~\ref{thm:generic} identifies the generic joint cluster set within
+a prescribed Taylor class. In the case of identical well data this set
+contains every normalized distance envelope paired with any probability
+law on its zero wells. For two such wells a single potential can realize
+the full interval of tunneling exponents from zero to the action distance.
+Theorem~\ref{thm:transition} gives a separate two-well rule at arbitrary
+discount, even when it competes with the exponentially small spectral gap.
+
+\smallhead{Context}
+Liu, Tran and Yu \cite{LTY} construct a one-dimensional $C^3$ example of
+nonselection at zero discount, answering a question of Jauslin, Kreiss
+and Moser in that setting. Mitake, Ni and Tran \cite{MNT} treat simultaneous
+discount and viscosity. Their results include the critical envelope,
+selection in the supercritical regime under a unique lowest harmonic
+energy, and a $C^2$ counterexample at supercritical powers. Our focus is
+on resolving higher-order ties and distinguishing profile limits from
+mass limits. The inputs include classical harmonic approximation and
+local energy expansions \cite{Simon}, the sensitivity of tunneling to
+small perturbations \cite{Flea}, and the relation between small spectral
+values and the merging of sublevel components \cite{LNV}. We supply the
+specific estimates used here.

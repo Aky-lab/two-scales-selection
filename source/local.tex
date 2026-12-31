@@ -1,0 +1,138 @@
+\section{Local spectral data}\label{sec:local}
+
+Choose small, fixed, disjoint open balls $B_i$ around the wells. Write $E_i(h)$
+for the lowest Dirichlet eigenvalue of $H_h$ in $B_i$, and $\phi_i$ for its
+positive unit $L^2$ eigenfunction. The ball sizes do not affect the results.
+
+\begin{lem}\label{lem:local}
+The following estimates hold, also along varying $C^2$ potentials as in
+Lemma~\ref{lem:limit} (with limiting matrices $A_i$).
+\begin{enumerate}
+\item $E_i/h\to\kappa_i$. On rescaling $x=x_i+\sqrt h\,y$ the normalized
+functions $h^{d/4}\phi_i(x_i+\sqrt h\,y)$ converge in $L^2(\R^d)$ to
+\[
+  G_i(y)=(\det A_i/\pi^d)^{1/4}\exp(-y\cdot A_i y/2).
+\]
+Here and below local functions are extended by zero. The same convergence
+holds for any nonnegative normalized Dirichlet functions with energy
+$E_i+o(h)$. The second Dirichlet eigenvalue is separated from $E_i$ by
+at least $c h$.
+\item For some $C,c>0$ the rescaled $\phi_i$ are bounded by $C\ee^{-c|y|^2}$.
+For the global $\psi$ of Section~\ref{sec:setup} one has
+\begin{equation}\label{eq:gauss}
+   h^{d/4}\psi(x)\le C\exp(-c\,\dist(x,Z)^2/h).
+\end{equation}
+\item $0\le \min_i E_i-E_0\le C\exp(-c/h)$, and replacing a ball by a
+smaller fixed concentric ball changes its local energy by at most
+$C\exp(-c/h)$ (constants can change).
+\end{enumerate}
+\end{lem}
+\begin{proof}
+After rescaling, the local quadratic form divided by $h$ has kinetic
+part $\int|\nabla v|^2$ and potential $V(x_i+\sqrt h\,y)/h\to |A_i y|^2$
+locally uniformly. The latter is bounded below by $c|y|^2$ throughout the
+rescaled ball. Bounded rescaled energy thus gives $L^2$ precompactness by
+local Rellich compactness and the moment bound. Cutoff Gaussian tests give
+the upper bound $\kappa_i$ and lower semicontinuity the matching lower
+bound, since
+\[
+ \int (|\nabla v|^2+|A_i y|^2v^2)-\kappa_i\|v\|_2^2
+       =\int|\nabla v+A_i y v|^2 .
+\]
+This proves the first assertion by uniqueness of the Gaussian, and a
+second orthogonal normalized state with the same limiting energy is impossible.
+
+For the Gaussian bound put $\tau=h\lambda/2$, and write
+$\E(v)=\langle H_h v,v\rangle$ for the quadratic form. The global $\psi$
+minimizes
+\begin{equation}\label{eq:free}
+  \mathcal F(v)=\E(v)+\tau\int v^2\log v^2,\qquad \|v\|_2=1 .
+\end{equation}
+Indeed $H_h\psi+\tau\log(\psi^2)\psi=F\psi$, where
+$F=\mathcal F(\psi)$. The excess for a smooth competitor is
+\[
+ h^2\int\psi^2|\nabla(v/\psi)|^2
+       +\tau\KL(v^2\dd x\Vert\psi^2\dd x)\ge0
+\]
+by integration by parts. The same identity holds for $H^1$ competitors by
+approximation, using a Sobolev exponent greater than two for the entropy.
+A fixed rescaled unit test in a ball of radius $\sqrt h$ shows
+$F/h+(d\lambda/4)\log h\le C$.
+
+In coordinates scaled by $\sqrt h$ the function $u=h^{d/4}\psi$ satisfies
+\[
+ -\Delta_y u+(V/h)u+\lambda u\log u
+      =(F/h+(d\lambda/4)\log h)\,u .
+\]
+Thus $-\Delta_y u\le C(u+1)$. The local subsolution bound and the unit
+rescaled $L^2$ norm give $u\le C'$ uniformly. Alternatively, $(u+1)
+\exp(\sqrt C\,t)$ is subharmonic in one extra coordinate and the mean
+value inequality on a unit ball gives the bound.
+
+For small fixed $b>0$ use the periodic barrier in the original coordinates
+\[
+ P(x)=\sum_{i=1}^{m}\sum_{k\in\mathbb Z^d}
+       \exp(-b|x-x_i-k|^2/h),
+\]
+with $r=\dist(x,Z)$, one has
+$\ee^{-br^2/h}\le P\le C_b\ee^{-br^2/h}$, and the weighted average of
+$|x-x_i-k|^2$ under these summands is at most $r^2+C_b h$.
+Indeed after factoring out the nearest term, use
+$t\ee^{-bt/h}\le C_b h\ee^{-bt/(2h)}$ for the squared-distance excess $t$
+and sum the lattice tail uniformly for $h\le1$. Therefore
+\[
+  -h\Delta_x P/P+V/h+\lambda\log P
+ \ge (c_0-4b^2-\lambda b)r^2/h-C_b ,
+\]
+using $V\ge c_0r^2$. Outside $r\le R\sqrt h$ this is strictly larger than
+the right hand coefficient of the rescaled equation for small $b$ and
+large $R$. Compare at a maximum of $u/P$, in the original coordinates.
+If that ratio is at least one, then $\lambda\log u\ge\lambda\log P$ there.
+The maximum must be in the inner region, where $u/P$ is bounded.
+This proves \eqref{eq:gauss}. For $\phi_i$ use the same local bound
+on bounded rescaled balls and the single Gaussian supersolution outside,
+using the zero boundary condition and $\lambda=0$.
+
+Finally take a smooth partition with $\sum_{i=0}^m\chi_i^2=1$, $\chi_i=1$
+near $x_i$ and supported in $B_i$ for $i>0$, with $\chi_0$ away from $Z$.
+Use the identity
+\begin{equation}\label{eq:ims}
+  \sum_i \E(\chi_i v)=\E(v)+h^2\int\sum_i|\nabla\chi_i|^2 v^2
+\end{equation}
+on the periodic linear ground state. The error is exponentially small by
+\eqref{eq:gauss}, and the exterior piece has energy per unit mass bounded
+away from zero. Testing with a local state gives the other inequality.
+Cutting off $\phi_i$ in a smaller ball proves the last assertion by the
+identity $\E(\chi\phi_i)=E_i\|\chi\phi_i\|_2^2+h^2\int|\nabla\chi|^2\phi_i^2$.
+\end{proof}
+
+\begin{lem}[Finite Taylor data]\label{lem:jets}
+For an integer $r\ge2$ and a fixed $C^r$ potential,
+\begin{equation}\label{eq:expansion}
+ E_i(h)=\sum_{j=1}^{\lfloor r/2\rfloor} e_{ij} h^j+o(h^{r/2}),
+ \qquad e_{i1}=\kappa_i .
+\end{equation}
+Each coefficient uses Taylor data only through degree $2j$.
+\end{lem}
+\begin{proof}
+In rescaled coordinates set $t=\sqrt h$. The local operator divided by $h$
+is the oscillator $L=-\Delta_y+|A_i y|^2$ plus
+$\sum_{\ell=1}^{r-2} t^\ell P_{\ell+2}(y)$ and a remainder, where $P_j$
+is the homogeneous Taylor term of degree $j$. Seek a quasimode
+$G_i+\sum_{\ell=1}^{r-2}t^\ell v_\ell$ with
+$\langle G_i,v_\ell\rangle=0$ and energy
+$\kappa_i+\sum_{\ell=1}^{r-2}t^\ell b_\ell$.
+At each order choose $b_\ell$ by projecting the equation on $G_i$ and
+invert $L-\kappa_i$ on its orthogonal complement. Only polynomials times
+$G_i$ occur, since the finite Hermite expansions are closed under polynomial
+multiplication and this inversion. Parity gives $b_\ell=0$ at odd orders
+and $v_\ell$ of parity $\ell$.
+
+Cut off in a fixed ball in the original coordinates. Cutoff errors are
+exponentially small in $1/h$. On a polynomial times $G_i$ the rescaled
+Taylor remainder has $L^2$ norm $o(t^{r-2})$ by dominated convergence,
+using the bound $C t^{r-2}|y|^r$ on its domain. The same estimate holds
+for the residual of the quasimode. The spectral theorem and the gap of
+Lemma~\ref{lem:local} identify the nearby eigenvalue as the first one.
+Multiplying by $h$ proves the expansion.
+\end{proof}

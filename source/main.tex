@@ -1,0 +1,65 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.15in,top=1.18in,bottom=1.12in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{rgb}{0.065,0.175,0.255}
+\definecolor{accent}{rgb}{0.49,0.20,0.105}
+\definecolor{muted}{rgb}{0.29,0.35,0.4}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={Two scales of selection in mechanical Hamilton-Jacobi equations},pdfauthor={Akram Younso (project director and contact)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Mechanical Hamilton--Jacobi equations}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[L]{\footnotesize\color{muted}Preprint v1.1 \quad / \quad 31 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheoremstyle{result}{10pt}{10pt}{\itshape}{}{\bfseries\color{accent}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\st}{\mathop{\rm spt}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cl}{\operatorname{Clust}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\opt}{\operatorname{Opt}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\smallhead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\figpdf}[2]{\par\medskip\noindent\hfil\XeTeXpdffile "#1" width #2\hfil\par}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.2pt}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\raggedbottom
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\OO}{O(h^\infty)}
+\begin{document}
+\input{front}
+\input{setup}
+\input{local}
+\input{heights}
+\input{weights}
+\input{sharp}
+\input{inverse}
+\input{gap}
+\input{transition}
+\input{notes}
+\end{document}

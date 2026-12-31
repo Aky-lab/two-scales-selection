@@ -1,0 +1,114 @@
+\section{Two wells at arbitrary discount}\label{sec:transition}
+
+Assume $m=2$, $\kappa_1=\kappa_2$, $V\in C^2$. No restriction on the
+decay of the positive discount $\lambda(h)\to0$ is imposed. Write
+$\delta=\delta_1(h)$, let $u_h$ be the normalized profile at zero discount
+and let $z_h$ be the discounted profile. Let $\phi$ be the positive
+normalized linear ground state, and put $r_i=\int_{B_i}\phi^2$ divided by
+the sum of the two such integrals. These $r_i$ are functions of $h$.
+Recall $\tau=h\lambda/2$.
+
+\begin{thm}[Two crossover laws]\label{thm:transition}
+With this notation,
+\begin{align}
+ z_h(x)&=\min_{i=1,2}\{\min(u_h(x_i),\delta/\lambda)+d_i(x)\}+o(1)
+                                  \quad\text{uniformly},\label{eq:clip}\\
+ \rho_2&=p_h\delta_{x_1}+(1-p_h)\delta_{x_2}+o(1)
+                                  \quad\text{weakly},\label{eq:masscross}
+\end{align}
+where $p_h$ uniquely minimizes, for $0\le p\le1$,
+\begin{equation}\label{eq:twostate}
+ \frac{\delta}{\tau}\big(\sqrt{r_2 p}-\sqrt{r_1(1-p)}\big)^2
+    + p\log(p/D_1)+(1-p)\log((1-p)/D_2).
+\end{equation}
+The entropy terms use $0\log0=0$.
+\end{thm}
+
+\begin{proof}
+\emph{The two low states.}
+Min--max with the two local tests gives $\Lambda_1\le h\kappa_1+o(h)$,
+so $\delta=o(h)$. Any unit vector with energy $h\kappa_1+o(h)$ is, to
+$o(1)$ in $L^2$, a linear combination of the two local ground states.
+Indeed \eqref{eq:ims} gives $o(h)$ excess in the two local forms and
+$o(1)$ exterior mass by positivity away from the wells. Apply the local
+gap of Lemma~\ref{lem:local} to each piece and use concentration near the
+centers to remove the cutoffs. The statement holds for signed functions
+by orthogonal projection. It also shows $\Lambda_2-E_0\ge c h$ for
+small $h$ by dimension. In particular the first two eigenfunctions span
+a space whose orthogonal projection onto the two local states is an
+isomorphism with singular values $1+o(1)$.
+
+\emph{The heights.}
+Subtracting \eqref{eq:normalized} at the two discounts and evaluating at
+a maximum of $z_h-u_h$ gives $z_h\le u_h$, since $u_h\ge0$. Along a
+subsequence write $u_h\to u$, $z_h\to z$ and
+$\delta/\lambda\to L\in[0,\infty]$. Relabel so $u(x_1)=0$, $u(x_2)=a$,
+and put $D=d_1(x_2)$. Then $z(x_1)=0$ and $0\le b=z(x_2)\le a\le D$.
+Use a unit vector in the first two eigenspaces of $H_h$ with zero projection
+on the first local state. Its mass tends to the second well. Since
+$H_h-\lambda z_h\ge E_0$ in quadratic form, we get $b\le L$.
+
+If $b<a$, choose
+\[
+  (D-a)/2<R_1<R_2<(D-b)/2.
+\]
+Use a Lipschitz cutoff $\chi$ equal to one for $d_2\le R_1$ and zero for
+$d_2\ge R_2$, linear between these levels. Throughout its support
+$z=b+d_2$ by the triangle inequality. Hence $v=\chi\psi/\|\chi\psi\|_2$
+concentrates at $x_2$, where $\psi$ is the discounted state. Since $a>0$,
+$\phi^2$ concentrates at $x_1$, so $\langle v,\phi\rangle=o(1)$.
+Test with $v$ and use the exact cutoff identity for $H_h-\lambda z_h$:
+\[
+  \delta(1-o(1))\le \E(v)-E_0
+    \le \lambda(b+o(1))+\exp((-2R_1+o(1))/h).
+\]
+The last exponent follows by evaluating the mass at the gradient support
+against that on a small ball about $x_2$, then shrinking the ball.
+By Corollary~\ref{cor:double} the error is $o(\delta)$. Thus $L\le b$ if
+$b<a$. In all cases $b=\min(a,L)$, proving \eqref{eq:clip}.
+
+\emph{The masses.}
+Let $\phi'$ be a real unit first excited state orthogonal to $\phi$.
+Use the local coordinates given by projections on $\phi_1,\phi_2$.
+The coordinates of $\phi$ are $(\sqrt{r_1},\sqrt{r_2})+o(1)$, and after
+a choice of sign those of $\phi'$ are $(\sqrt{r_2},-\sqrt{r_1})+o(1)$.
+For a real unit vector in their span whose squared local masses tend to
+$p,1-p$, one has
+\begin{equation}\label{eq:enttwostate}
+  \int v^2\log v^2+\tfrac d2\log h
+     =p\log p+(1-p)\log(1-p)+p S_1+(1-p) S_2+o(1).
+\end{equation}
+Indeed local rescalings converge in $L^2$ to the corresponding signed
+Gaussian multiples along sign-convergent subsequences, and the same
+Gaussian bounds used for Lemma~\ref{lem:local} apply to the absolute
+values of linear eigenfunctions of energy $O(h)$. To see this, on the
+sets of fixed sign compare $\pm v$ with the positive Gaussian barrier,
+and use $-\Delta |v|\le C |v|$ distributionally after rescaling, obtained
+by regularizing the absolute value. Thus rescaled entropy integrals converge
+by domination. The formula also holds for $\psi$ by \eqref{eq:gauss} and
+$\E(\psi)\le E_0+O(\tau)$, the latter by testing \eqref{eq:free} with
+$\phi$ and using the lower entropy estimate of Section~\ref{sec:mass}.
+These bounds do not require \eqref{eq:subexp}.
+
+Take subsequences where $\delta/\tau$ and $r_i$ have limits. If
+$\delta/\tau\to\infty$, the bound on $\E(\psi)$ and positivity imply
+$\|\psi-\phi\|_2\to0$, and minimization of \eqref{eq:twostate} likewise
+forces $p_h-r_1\to0$. Otherwise let the ratio have finite limit and let
+the first squared mass of $\psi$ tend to $p$. Its two local coefficients
+are nonnegative. The spectral lower bound
+$\E(\psi)-E_0\ge\delta|\langle\psi,\phi'\rangle|^2$ and
+\eqref{eq:enttwostate} give the limiting objective \eqref{eq:twostate}
+as a lower bound after subtracting the common terms from \eqref{eq:free}
+and dividing by $\tau$. For each desired $p$ a unit vector in the span
+with local coefficients $(\sqrt p,\sqrt{1-p})+o(1)$ attains that bound
+in the limit. The entropy terms are strictly convex and the squared
+expression is convex, since $\sqrt{p(1-p)}$ is concave. Uniqueness of
+the minimizer and uniform convergence of the scalar objectives in the
+finite-ratio case give \eqref{eq:masscross}.
+\end{proof}
+
+Thus the ordinary spectral gap of the linear periodic problem suffices
+for both transitions once the pure ground state is known. In particular
+if $h\lambda\ll\delta\ll\lambda$, the discounted profile has limiting
+height zero at both wells but the mass still follows the linear ground
+state up to vanishing absolute error.

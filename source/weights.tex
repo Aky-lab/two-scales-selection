@@ -1,0 +1,100 @@
+\section{The finer scale for mass selection}\label{sec:mass}
+
+\begin{thm}[Mass formula]\label{thm:mass}
+Under \eqref{eq:subexp}, for every fixed $q>0$,
+\begin{equation}\label{eq:weight}
+ \rho_q-\sum_{i=1}^m
+ \frac{D_i\exp(-q g_i(h)/(h\lambda))}
+      {\sum_j D_j\exp(-q g_j(h)/(h\lambda))}
+            \delta_{x_i}\ \rightharpoonup\ 0 .
+\end{equation}
+This holds also along the varying potentials of Lemma~\ref{lem:limit}.
+The error is absolute in the weights. No relative error bound for
+exponentially small masses is implied.
+\end{thm}
+\begin{proof}
+As above $\tau=h\lambda/2$. Let $F_i$ be the infimum of \eqref{eq:free}
+on the unit sphere of $H^1_0(B_i)$. We first show
+\begin{equation}\label{eq:freei}
+ F_i=E_i+\tau\left(-\tfrac d2\log h+S_i+o(1)\right),
+ \qquad
+ S_i=\int G_i^2\log G_i^2
+       =\tfrac12\log\det A_i-\tfrac d2(1+\log\pi).
+\end{equation}
+Rescaling changes the entropy by $-(d/2)\log h$. In rescaled variables
+Lemma~\ref{lem:local} gives entropy convergence for the linear ground
+state by Gaussian domination and $L^2$ convergence. This gives the upper
+bound. For the lower bound take nonnegative near-minimizers with error
+$o(\tau)$ and rescaled functions $v$. Their rescaled energies $K_h$ are
+bounded. Indeed $\int v^2\log v^2\ge-C-\int |y|^2v^2$ by relative entropy
+against a Gaussian, and the moment is bounded by $C K_h$. After subtracting
+the common logarithm and dividing by $h$, the entropy coefficient is
+$\lambda/2\to0$, proving the bound and then $K_h=E_i/h+o(1)$.
+Thus $v\to G_i$ in $L^2$. Entropy has liminf at least $S_i$ by lower
+semicontinuity of relative entropy against a probability density proportional
+to $\ee^{-|y|}$, since the bounded second moment ensures convergence of
+the first moments. This proves \eqref{eq:freei}.
+
+Now use the partition of \eqref{eq:ims} and write
+$p_i=\|\chi_i\psi\|_2^2$. The exterior mass $p_0$ and all cutoff errors
+are $O(\ee^{-c/h})$ by \eqref{eq:gauss}. For entropy one has
+\[
+  \int\psi^2\log\psi^2\ge
+          \sum_{i=0}^m \int(\chi_i\psi)^2\log((\chi_i\psi)^2),
+\]
+since $\sum\chi_i^2\log\chi_i^2\le0$. The exterior entropy is at least
+$p_0\log p_0$ by unit volume. With $P_i=p_i/(1-p_0)$ for $i>0$ it follows that
+\begin{equation}\label{eq:freebound}
+ F\ge\sum_{i=1}^m P_i(F_i+\tau\log P_i)-O(\ee^{-c'/h}).
+\end{equation}
+Here $F_i$ are bounded, and shrinking $c'>0$ absorbs the factor from
+$p_0|\log p_0|$. Conversely for any probability vector $P$ use disjoint
+local near-minimizers multiplied by $\sqrt{P_i}$ and sum. This gives exactly
+the matching upper bound after taking the infimum over $P$. The discrete
+objective exceeds its minimum by
+$\tau\KL(P\Vert P^*)$, where $P_i^*\propto\exp(-F_i/\tau)$.
+Since $\ee^{-c'/h}=o(\tau)$, Pinsker's inequality gives $P=P^*+o(1)$.
+Equation \eqref{eq:freei} proves \eqref{eq:weight} for $q=2$.
+
+We justify the conversion to arbitrary powers. The total linear energy
+$\E(\psi)$ is at most $E_*+O(\tau)$, by the upper trial in a minimizing well
+and the lower entropy bound
+$\int\psi^2\log\psi^2\ge-(d/2)\log h-C$. For the latter, compare to the
+normalized density proportional to $\exp(-\dist(x,Z)^2/h)$ and use
+\eqref{eq:gauss}. Thus \eqref{eq:ims} implies
+$\sum_{i>0}[\E(\chi_i\psi)-p_i E_i]=o(h)$, with nonnegative terms.
+Pass to a subsequence where $p_i\to p_i^0$. In the local scaled coordinates,
+$h^{d/4}\chi_i\psi\to\sqrt{p_i^0}\,G_i$ in $L^2$, including the case
+$p_i^0=0$. Gaussian domination gives convergence of all positive power
+integrals on sufficiently small balls. Outside the wells the integrals
+are exponentially small. Therefore the relative masses for $\rho_q$ are
+asymptotically proportional to
+\[
+   p_i^{q/2}\int G_i^q
+   = C_{q,d}\,p_i^{q/2}(\det A_i)^{q/4-1/2}.
+\]
+Inserting the $q=2$ formula cancels the $q/4$ determinant exponent.
+At least one weight is bounded below along a further subsequence, so
+normalization is harmless. This proves the assertion.
+\end{proof}
+
+\smallhead{Power discounts}
+For $\lambda=h^\alpha$ repeat the comparison of Section~\ref{sec:height}
+with exponent $\alpha+1$ in place of $\alpha$. If the resulting offsets are
+$b_i$ on the retained indices, then the limiting masses are proportional to
+$D_i\ee^{-q b_i}$ on these indices and zero elsewhere. Integer regularity
+$r\ge 2(\alpha+1)$ suffices. For example, at $1<\alpha<2$, two wells tied at
+first order both generate the limiting profile, but only the smaller
+second-order coefficient carries mass if these coefficients differ.
+
+\smallhead{The normalizing constant}
+The same proof determines the otherwise diverging additive term for
+\eqref{eq:discount}. For positive $\lambda$, let $w_{\min}=\min w$.
+Since $\ee^{-w/h}$ solves the nonlinear equation with zero eigenvalue,
+$\ee^{-w/h}=\ee^{-F/(h\lambda)}\psi$. Thus
+$w_{\min}=F/\lambda-h\log\|\psi\|_\infty$.
+One has
+$F=-\tau\log\sum_i\exp(-F_i/\tau)+O(\ee^{-c'/h})$ by
+\eqref{eq:freebound}. This identity also explains why the free energies
+are resolved at $\tau$, although the spatial profile is resolved at
+$\lambda$.

@@ -1,0 +1,201 @@
+\section{Complete accumulation below every power}\label{sec:inverse}
+
+Here $V$ is smooth. Fix the points $x_i$ and prescribe all Taylor derivatives
+at these points, including value zero, zero gradient and positive definite
+Hessians. Assume the class $\V$ of smooth potentials with these data and no
+other zeros, positive off $Z$, is nonempty. Give it its relative $C^\infty$
+topology. It is a Baire space, being a countable intersection of open positivity
+conditions off $Z$ inside the closed affine space of prescribed derivatives.
+The formal local energy series in Lemma~\ref{lem:jets} are fixed in the
+class. Let $J$ be the set of indices tied for their lexicographic minimum.
+
+Take any one fixed schedule
+\begin{equation}\label{eq:flat}
+ \lambda(h)\ge0,\qquad \lambda(h)=o(h^N)\quad\text{for every }N>0.
+\end{equation}
+This includes no discount at all. For $V\in\V$, define $\mathcal A(V)$
+to consist of all pairs
+\begin{equation}\label{eq:allpairs}
+ \left(\min_{i\in J}\{a_i+d_i\},\ \sum_{i\in J}p_i\delta_{x_i}\right)
+\end{equation}
+where $\min_{i\in J}a_i=0$, $|a_i-a_j|\le d_i(x_j)$ for $i,j\in J$,
+$p$ is a probability vector, and $p_i=0$ if $a_i>0$.
+
+\begin{thm}[Full joint accumulation]\label{thm:generic}
+For every $V\in\V$ the joint cluster set of $(z,\rho_2)$ is contained in
+$\mathcal A(V)$. For a residual subset of $\V$ it equals $\mathcal A(V)$.
+The same is true along any one prescribed sequence $h_n\downarrow0$, and one
+can impose countably many schedules and sequences simultaneously.
+\end{thm}
+
+For example, prescribe identical Taylor data at two or more wells. For
+a residual set \emph{in that class}, every normalized distance envelope
+occurs, and every distribution on its zero wells occurs simultaneously
+with it. The conclusion persists on restriction to a nonempty open
+subclass of Morse functions. It is a relative genericity assertion.
+For unconstrained potentials a strict first-order energy minimum already
+forces convergence.
+
+\subsection{Inverting a positive ground state}
+
+We first prove the density assertion needed for the theorem. Fix $V\in\V$
+and one target \eqref{eq:allpairs} with
+\begin{equation}\label{eq:strictJ}
+ |a_i-a_j|<d_i(x_j)\qquad (i\ne j,\ i,j\in J).
+\end{equation}
+We will find $V_h\in\V$ converging to $V$ in $C^\infty$ such that at the
+specified parameters $h,\lambda(h)$ the solution and law for $V_h$ tend
+to this target. The last subsection converts these varying potentials
+to a single fixed potential.
+
+For each $i\in J$, fill the other tied wells by adding nonnegative smooth
+bumps $B_{ij}$ supported near $x_j$ and positive there for $j\in J\setminus
+\{i\}$. Write $V^{(i)}=V+\sum_{j\ne i,\,j\in J}B_{ij}$.
+Choose the neighborhoods pairwise disjoint and so small that throughout
+the one at $x_j$,
+\begin{equation}\label{eq:margin}
+  a_i+d_i(x)\ge a_j+d_j(x)+4\eta\quad(i\ne j,\ i,j\in J)
+\end{equation}
+for some $\eta>0$. We also require the local straight segment from $x_j$
+to $x$ to have $V$-length at most $\eta$ there. This can be done by first
+choosing $\eta$ from the strict gaps at the centers and then shrinking.
+For $|J|=1$ the theorem follows directly from Corollary~\ref{cor:exclude}
+and Lemma~\ref{lem:limit}, so assume $|J|>1$.
+
+Let $\phi^{(i)}$ be the positive unit periodic ground state of
+$-h^2\Delta+V^{(i)}$ with eigenvalue $e_i(h)$. Only $i$ is formally minimal
+for this filled problem. Lemma~\ref{lem:local}, Lemma~\ref{lem:jets} and
+Corollary~\ref{cor:exclude} at zero discount imply
+\begin{equation}\label{eq:fill}
+ e_i(h)-e_j(h)=\OO,\qquad
+  -h\log\phi^{(i)}(x)\to d_{V^{(i)}}(x_i,x)\quad\text{uniformly}.
+\end{equation}
+Here $\OO$ means bounded by $C_N h^N$ for every $N$. The distance in
+\eqref{eq:fill} is at least $d_i(x)$, and for $i=j$ the distance from
+$x_j$ is at most $\eta$ on its own neighborhood, by the straight segment.
+The laws $(\phi^{(i)})^2\dd x$ converge to $\delta_{x_i}$.
+
+Choose
+\[
+ t_i=
+ \begin{cases}
+  \sqrt{p_i} & p_i>0,\\
+  h\,\ee^{-a_i/h} & p_i=0,
+ \end{cases}
+ \qquad
+ \Phi=\sum_{i\in J} t_i\phi^{(i)},\qquad
+ \omega_i=t_i\phi^{(i)}/\Phi .
+\]
+Distinct normalized ground states here have inner products tending to zero
+by their disjoint concentration points and Cauchy--Schwarz. Therefore
+$\|\Phi\|_2\to1$ and $\Phi^2\dd x$ has the required limiting masses.
+The functions $-h\log\Phi$ are bounded, with limiting values $a_i$ on
+$x_i$ for $i\in J$, by the strict inequalities. In the neighborhood of
+$x_j$, \eqref{eq:margin}--\eqref{eq:fill} give $\omega_i\le\ee^{-\eta/h}$
+for $i\ne j$ and all small $h$.
+
+Write $E=e_{i_0}(h)$ for any one $i_0\in J$. Define an auxiliary potential
+\begin{equation}\label{eq:inversion}
+ \widehat V= E+h^2\Delta\Phi/\Phi-\lambda h\log\Phi
+    = V+\sum_i\omega_i\left(E-e_i(h)+V^{(i)}-V\right)
+                    -\lambda h\log\Phi .
+\end{equation}
+This is $V+\OO$ in every fixed $C^k$ norm. To justify division by small
+values of $\Phi$, use the scale $x=x_0+h y$ in the linear equations.
+The coefficients and all derivatives on fixed rescaled balls are uniformly
+bounded. The positive solutions satisfy
+$|\partial^k\phi^{(i)}|\le C_k h^{-k}\phi^{(i)}$ by the interior Harnack
+inequality and elliptic derivative estimates. The same bounds hold for
+$\Phi$, and $|\partial^k\omega_i|\le C_k h^{-k}\omega_i$ by differentiation.
+Together with the exponential suppression on the bump supports, boundedness
+of $h\log\Phi$ and \eqref{eq:flat}, this proves the estimate.
+
+\subsection{Restoring every prescribed derivative}
+Although \eqref{eq:inversion} is close to $V$, its values and derivatives
+at the centers need not be exactly correct. We repair this at \emph{all}
+centers, including the ones outside $J$.
+
+Fix a center $x_j$ and set $P(y)=\Phi(x_j+h y)/\Phi(x_j)$ on $|y|\le3$.
+It is bounded above and below by positive constants there, with all
+derivatives bounded, by the same local estimates. Seek $Q=P$ on the
+boundary and solving inside
+\begin{equation}\label{eq:patch}
+  -\Delta_y Q + b(y) Q+\lambda h Q\log Q=0,\qquad
+  b(y)=V(x_j+h y)-E+\lambda h\log\Phi(x_j).
+\end{equation}
+The coefficient $b$ tends to zero smoothly. The residual at $P$ is
+$(V-\widehat V)(x_j+h y)P(y)=\OO$ smoothly.
+
+Here are details of the small correction. In $C^{2,\theta}$ with a fixed
+$0<\theta<1$ and zero boundary values for $R=Q-P$, apply the Dirichlet
+inverse of $-\Delta$ to the equation for $R$. The right side consists of
+minus the residual, $-bR$, and
+$-\lambda h[(P+R)\log(P+R)-P\log P]$. On a fixed small ball preserving the
+positive lower bound, the last difference is uniformly Lipschitz from
+$C^{2,\theta}$ to $C^{0,\theta}$. Schauder's estimate gives a contraction
+with constant below $1/2$ for small $h$, so $R=\OO$ in $C^{2,\theta}$.
+Interior estimates applied successively to the difference equation give
+$R=\OO$ in every $C^k$ norm on $|y|\le2$.
+
+Choose a fixed smooth cutoff $\xi$ equal to one for $|y|\le1$ and supported
+in $|y|<2$. Replace $\Phi(x_j+h y)$ by $\Phi(x_j)(P(y)+\xi(y)R(y))$,
+making these changes in disjoint balls, and call the result $\Psi$.
+The ratio $\Psi/\Phi$ is $1+\OO$ in every $C^k$ norm, since each spatial
+differentiation loses at most a fixed power of $h$. Define
+\[
+ V_h= E+h^2\Delta\Psi/\Psi-\lambda h\log\Psi .
+\]
+It equals $V$ on every radius-$h$ ball by \eqref{eq:patch}, and
+$V_h-V=\OO$ in every $C^k$ norm by \eqref{eq:inversion} and the derivative
+bounds on the ratio. Positivity away from $Z$ follows from the uniform
+quadratic lower bound near the wells and $C^2$ closeness with unchanged
+values and first derivatives there. In particular $V_h\in\V$.
+
+By construction $-h\log\Psi$ solves \eqref{eq:normalized} with $E$ in place
+of $E_0(V_h)$. At zero discount positivity makes it the ground state
+transform. At positive discount the actual normalized solution differs
+by an additive constant. In both cases that constant tends to zero, since
+the minimum of $-h\log\Psi$ tends to zero by \eqref{eq:fill} and the minimum
+of the normalized solution tends to zero by Lemma~\ref{lem:limit}. Its
+values on the tied wells tend to $a_i$. For indices outside $J$ a strict
+gap of finite order persists for $V_h$, since the changes of the energies
+are at most $\|V_h-V\|_\infty=\OO$. The undivided local estimate
+\eqref{eq:localtest} excludes all those indices from being essential.
+Consequently the uniform limit is exactly the required envelope.
+Normalization of $\Psi^2$ gives the desired limiting measure.
+
+\subsection{Returning to a single potential}
+\begin{proof}[Proof of Theorem~\ref{thm:generic}]
+The inclusion follows from Lemma~\ref{lem:limit} and
+Corollary~\ref{cor:exclude}. A zero-height well is automatically essential.
+For the reverse inclusion take nonnegative rational heights and rational
+probabilities as in \eqref{eq:allpairs}, retaining the zero-minimum and support
+conditions but testing the distance constraints separately.
+For each such pair of vectors and integer $n\ge1$ require either
+\begin{enumerate}
+\item some $i\ne j$ satisfies
+$d_i(x_j)-|a_i-a_j|<1/n$, or
+\item at a permitted $h<1/n$, the solution and normalized squared law are within
+$1/n$ of the target in uniform plus bounded Lipschitz distance.
+\end{enumerate}
+This is open by continuity at fixed parameters and continuity of distances.
+It is dense because if the first alternative fails, the target is strict
+and the construction gives the second alternative arbitrarily close to
+the initial potential. The argument works along any specified sequence.
+Intersect these countably many open dense sets. Each strictly feasible
+rational target then occurs in the cluster set since the first alternative
+eventually fails. All feasible targets are limits of these: slightly contract
+the heights towards zero, then approximate by rationals keeping the zero
+coordinates zero and approximating probabilities on their allowed support.
+The cluster set is closed, which gives the claim.
+\end{proof}
+
+\smallhead{An explicit class}
+On $\T^d$ fix the Taylor data of
+$\sin^2(m\pi x_1)+\sum_{j=2}^d\sin^2(\pi x_j)$ at its $m$ zero minima.
+This is a nonempty class with identical jets in translated coordinates
+and contains a Morse potential. At $\lambda=0$ the theorem gives one fixed
+smooth potential for which the weak cluster set of squared ground states
+is the full simplex on the wells. At the same time the normalized log
+ground states attain every allowed envelope. Thus even complete Taylor
+data can fail to predict a single semiclassical limit.

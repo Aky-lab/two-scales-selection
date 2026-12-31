@@ -1,0 +1,106 @@
+\section{Which tunneling exponents occur?}\label{sec:gap}
+
+Write $\Lambda_0=E_0<\Lambda_1\le\Lambda_2\le\cdots$ for the
+periodic eigenvalues of $H_h$, counting multiplicities, and
+$\delta_k(h)=\Lambda_k-\Lambda_0$ for $k\ge1$. We use a degree-zero
+version of the relation between persistence and exponentially small Witten
+eigenvalues \cite{LNV}. A proof is included to handle directly the varying
+log ground state and its possibly nonsmooth limit.
+
+Use zero discount and a sequence along which the profile converges to $u$.
+Order the centers so that $a_i=u(x_i)$ is nondecreasing, breaking ties
+arbitrarily. For $i>1$ let
+\[
+  \ell_i=\min_{j<i}\ \inf_{\gamma:x_i\to x_j}
+                         \max_{x\in\gamma}u(x)-a_i
+\]
+where the infimum is over continuous paths. Thus a well born at level $a_i$
+merges into an earlier component at height $a_i+\ell_i$. Write $L_1\ge
+\cdots\ge L_{m-1}$ for these lengths in decreasing order, padding with
+zeros forever.
+
+\begin{thm}\label{thm:gap}
+Along the specified sequence, for every fixed $k\ge1$,
+\begin{equation}\label{eq:tunnel}
+  -h\log\delta_k(h)\longrightarrow 2 L_k .
+\end{equation}
+The lengths can be computed on a complete graph on the centers, with
+edge levels $(a_i+a_j+d_i(x_j))/2$, by minimizing the highest edge level
+over connecting paths.
+\end{thm}
+
+\begin{proof}
+The sublevel $\{u<t\}$ is the union of open $d_V$-balls about $x_i$ of
+radii $t-a_i$ for $a_i<t$. These balls are path connected by the length
+definition. Two such balls intersect precisely when the center distance
+is less than the sum of radii, by using a path of almost minimal length.
+This proves the graph description, including the case of ties by passage
+to infima.
+
+The ground state transform and the variational principle express the
+$\delta_k$ as the successive positive variational eigenvalues of
+\[
+ \frac{h^2\int|\nabla v|^2\ee^{-2z/h}}{\int v^2\ee^{-2z/h}} .
+\]
+Replacing $z$ by $u$ changes each eigenvalue by factors between
+$\exp(\pm4\|z-u\|_\infty/h)$, which does not affect the logarithmic limits.
+
+Fix $r>0$ and mark the first center and those with $\ell_i>r$.
+Let $N_r$ be the number marked. Pick $r'>r$ strictly below every finite
+marked lifetime. For each marked center take the component of
+$\{u<a_i+r'\}$ containing it. These components are disjoint. Indeed, an
+intersection would connect the later center to the earlier one below its
+merging height. In each component use a Lipschitz test equal to one for
+$u\le a_i+r$, decreasing linearly in $u$ to zero at $a_i+r'$ and extended
+by zero. It has bounded gradient supported at $u\ge a_i+r$. Its denominator
+is bounded below by $c_\eta\exp(-2(a_i+\eta)/h)$ using a small ball about
+the center, for every small $\eta>0$. The disjoint tests give, if $N_r>1$,
+\[
+   \delta_{N_r-1}\le C_\eta h^2\exp(-2(r-\eta)/h)
+\]
+for the quotient with weight $\ee^{-2u/h}$.
+
+Conversely every point $x$ can be joined to a marked center by a path at
+height at most $u(x)+r+\eta$. First reach a center attaining the envelope,
+following a path of almost minimal length in reverse. If it is unmarked,
+move to an earlier one at height at most $a_i+r+\eta$ and iterate.
+Heights of successive centers do not increase. Around each marked center
+fix a small ball on which $u$ oscillates by less than $\eta$. Impose the
+$N_r$ linear constraints that the unweighted averages of $v$ on these
+balls vanish. Then
+\[
+ \int v^2\ee^{-2u/h}\le
+ C_\eta\exp(2(r+4\eta)/h)\int|\nabla v|^2\ee^{-2u/h}.
+\]
+Indeed cover a path from $x$ by a finite chain of overlapping balls of
+oscillation below $\eta$, ending at the chosen center ball. On the first
+ball the unweighted integral of $v^2$ is bounded by a constant times the
+gradient integral on the chain. This follows by the ball Poincaré
+inequality, comparing adjacent means on their positive-volume intersections.
+The maximum $u$ on the chain minus the minimum on the first ball is at most
+$r+4\eta$. Inserting the weights proves the local bound. Select finitely
+many first balls to cover the torus and sum. Min--max gives the corresponding
+lower bound on $\delta_{N_r}$. Letting $\eta\downarrow0$ and varying $r$
+proves \eqref{eq:tunnel} at positive lengths. For zero lengths also use
+$\Lambda_k=O_k(h)$ from $k+1$ independent localized tests at scale
+$\sqrt h$.
+\end{proof}
+
+\begin{cor}[A full interval of tunneling exponents]\label{cor:double}
+For two wells at distance $D=d_V(x_1,x_2)$ every limiting pair of heights
+at zero discount gives
+\[
+ -h\log(\Lambda_1-\Lambda_0)\longrightarrow D-|a_1-a_2|
+\]
+along the same sequence. In the tied two-well class of
+Theorem~\ref{thm:generic}, a residual set of \emph{fixed smooth potentials}
+has the entire interval $[0,D]$ as the cluster set of this exponent.
+\end{cor}
+\begin{proof}
+The sole edge has level $(a_1+a_2+D)/2$. Subtract the higher birth level,
+double, and use Theorems~\ref{thm:gap} and \ref{thm:generic}.
+\end{proof}
+
+Thus equality of all local Taylor coefficients can coexist with complete
+variation in the exponential rate of the gap. A subsequence with exponent
+zero need not have a gap of polynomial size.

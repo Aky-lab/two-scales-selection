@@ -1,0 +1,80 @@
+\section{Local energy differences and the profile}\label{sec:height}
+
+Say the positive discount is subexponential if
+\begin{equation}\label{eq:subexp}
+ h\log(1/\lambda)\longrightarrow0.
+\end{equation}
+This includes every positive power of $h$. Write $E_*=\min_i E_i$,
+$g_i(h)=E_i(h)-E_*(h)$.
+
+\begin{thm}[Height formula]\label{thm:height}
+Under \eqref{eq:subexp},
+\begin{equation}\label{eq:height}
+ \left\|z-\min_i\{g_i(h)/\lambda+d_i\}\right\|_\infty\longrightarrow0 .
+\end{equation}
+The formula also holds along $C^2$ perturbations as in Lemma~\ref{lem:limit},
+using the current energies and distances.
+\end{thm}
+
+\begin{proof}
+Pass to a subsequence where $z\to u$ uniformly and $g_i/\lambda\to
+b_i\in[0,\infty]$ for every $i$. Use the notation of \eqref{eq:envelope}.
+By Lemma~\ref{lem:local}, replacing $E_*$ by $E_0$ in these ratios does not
+change any limit. Since the operator $H_h-\lambda z$ has lowest eigenvalue
+$E_0$, the local test $\phi_i$ gives
+\[
+  \int z\phi_i^2\le (E_i-E_0)/\lambda .
+\]
+Therefore $a_i\le b_i$.
+
+Call $i$ essential for this envelope if
+\begin{equation}\label{eq:strict}
+  a_i<a_j+d_j(x_i)\qquad\text{for all }j\ne i.
+\end{equation}
+Every nonessential term can be deleted. In fact equality with another term
+at $x_i$ means that the latter dominates it everywhere by the triangle
+inequality, and passing to that term strictly decreases the well height.
+Iteration ends at an essential index.
+
+At an essential index $u=a_i+d_i$ in a neighborhood of $x_i$. Choose a
+cutoff $\chi$ supported in that neighborhood inside $B_i$, equal to one
+near $x_i$. Its gradient support has $u\ge a_i+\eta$ for some $\eta>0$.
+A smaller ball has $u\le a_i+\eta/4$. Thus
+$\int|\nabla\chi|^2\psi^2/\|\chi\psi\|_2^2\le C\ee^{-c/h}$ by uniform
+convergence, and the normalized cut-off mass concentrates at $x_i$.
+The eigenfunction equation gives the opposite inequality
+\begin{equation}\label{eq:localtest}
+ E_i-E_0\le \lambda\,\frac{\int z\chi^2\psi^2}{\int\chi^2\psi^2}
+                      +C\ee^{-c/h}.
+\end{equation}
+Division by $\lambda$ proves $b_i\le a_i$ at every essential index. Hence
+$u=\min_i(b_i+d_i)$. At least one $b_i$ is zero, so divergent terms are
+eventually irrelevant uniformly. Applying the same argument to every
+subsequence proves the claim.
+\end{proof}
+
+\begin{cor}[Exclusion at smaller discounts]\label{cor:exclude}
+Suppose $\lambda(h)\ge0$ is smaller than every power of $h$, allowing
+$\lambda=0$. If $g_i(h)\ge c h^N$ for some $c>0$ and $N<\infty$ at all
+small $h$, then $i$ is never essential for a limiting envelope.
+Consequently any $C^\infty$ potential has all limiting profiles generated
+by the wells with lexicographically minimal formal energy series.
+\end{cor}
+\begin{proof}
+The undivided inequality \eqref{eq:localtest} is valid at an essential index
+also for zero discount. It contradicts the asserted gap because $z$ is
+bounded and $E_0\le E_*$. For smooth $V$ use the first unequal coefficient
+in \eqref{eq:expansion}.
+\end{proof}
+
+\smallhead{Power discounts}
+For $\lambda=h^\alpha$, $\alpha>0$, compare the lists
+$(e_{ij}:1\le j<\alpha)$ lexicographically, retaining the minimizing indices.
+If $\alpha$ is an integer, assign the retained indices the offsets
+$e_{i\alpha}-\min_{\rm retained}e_{j\alpha}$, and otherwise assign zero.
+Discard the other wells and take the minimum of the retained distances plus
+their offsets. This is the uniform limit of $z$ whenever $V\in C^r$ for
+an integer $r\ge\max(2,2\alpha)$, by \eqref{eq:expansion}--\eqref{eq:height}.
+An empty comparison list retains every well. The distance envelope is
+important even at ties. An assigned offset need not equal the limiting
+value at that well if arrival from another well costs less.
